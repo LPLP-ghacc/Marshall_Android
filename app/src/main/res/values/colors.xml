@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="text1">#1E282828</color>
+    <color name="text2">#1E2B31</color>
+    <color name="text3">#4F5254</color>
+    <color name="text4">#F1F2F2</color>
+    <color name="textLog">#00FF00</color>
+    <color name="bg1">#1E1E1E</color>
+    <color name="bg2">#171717</color>
+    <color name="bg3">#0E0E0E</color>
+    <color name="card_gradient_start">#121116</color>
+    <color name="card_gradient_end">#24222D</color>
+    <color name="background">#F5F5F5</color>
+    <color name="card_background">#FFFFFF</color>
+    <color name="text_primary">#212121</color>
+    <color name="text_secondary">#757575</color>
+    <color name="accent">#165BA6</color>
+    <color name="special_color1">#165ba6</color>
+    <color name="special_color2">#124a8b</color>
+    <color name="transparent">#00000000</color>
+    <color name="bg_error">#B00020</color>
+    <color name="bg_on_error">#FFFFFF</color>
+</resources>

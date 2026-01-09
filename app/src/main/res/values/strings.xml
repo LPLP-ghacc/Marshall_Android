@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Marshall</string>
+    <string name="run">Run</string>
+    <string name="stop">Stop</string>
+    <string name="loop">Loop</string>
+    <string name="edit">Edit</string>
+    <string name="delete">Delete</string>
+    <string name="sample">sample</string>
+    <string name="send">Send</string>
+</resources>

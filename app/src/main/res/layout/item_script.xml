@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="?android:attr/selectableItemBackground">
+
+    <!-- HEADER -->
+    <LinearLayout
+        android:id="@+id/header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/tv_name"
+            android:layout_width="0dp"
+            android:layout_height="35dp"
+            android:layout_weight="1"
+            android:textSize="18sp"
+            android:textColor="@color/textLog"
+            android:fontFamily="monospace"
+            android:layout_margin="4dp"
+            android:text="@string/sample"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:id="@+id/img_arrow"
+            android:layout_width="35dp"
+            android:layout_margin="1dp"
+            android:layout_height="35dp"
+            android:contentDescription="Open logs"
+            android:src="@drawable/list" />
+
+        <ImageButton
+            android:id="@+id/copy"
+            style="@android:style/Widget.Holo.ImageButton"
+            android:layout_width="35dp"
+            android:layout_height="35dp"
+            android:layout_margin="1dp"
+            android:contentDescription="Copy"
+            android:background="@drawable/button_background"
+            android:src="@drawable/copy"/>
+
+        <ImageButton
+            android:id="@+id/btn_loop"
+            style="@android:style/Widget.Holo.ImageButton"
+            android:layout_width="35dp"
+            android:layout_height="35dp"
+            android:layout_margin="1dp"
+            android:contentDescription="Loop start"
+            android:background="@drawable/button_background"
+            android:src="@drawable/repeat"/>
+
+        <ImageButton
+            android:id="@+id/btn_edit"
+            style="@android:style/Widget.Holo.ImageButton"
+            android:layout_width="35dp"
+            android:layout_height="35dp"
+            android:layout_margin="1dp"
+            android:contentDescription="Edit script"
+            android:background="@drawable/button_background"
+            android:src="@drawable/edit"/>
+
+        <ImageButton
+            android:id="@+id/btn_run_stop"
+            style="@android:style/Widget.Holo.ImageButton"
+            android:layout_width="35dp"
+            android:layout_height="35dp"
+            android:layout_margin="1dp"
+            android:contentDescription="RERUN"
+            android:background="@drawable/button_background"
+            android:src="@drawable/player_play" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/expanded_content"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:visibility="gone">
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/tv_log"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:textSize="12sp"/>
+        </ScrollView>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/tv_input"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:textSize="12sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/sendButton"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"/>
+
+            <ImageButton
+                android:id="@+id/sendButton"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:background="@drawable/button_background"
+                android:src="@drawable/send"
+                android:contentDescription="@string/send"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"/>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </LinearLayout>
+</LinearLayout>
