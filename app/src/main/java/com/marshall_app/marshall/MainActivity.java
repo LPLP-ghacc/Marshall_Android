@@ -1,14 +1,17 @@
 package com.marshall_app.marshall;
 
 import android.app.AlertDialog;
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.InputType;
-import android.util.Log;
 import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.Toast;
 
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -20,28 +23,30 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.marshall_app.marshall.models.ScriptItem;
 
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.FileWriter;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.function.Function;
 
 public class MainActivity extends AppCompatActivity
         implements ScriptAdapter.OnScriptActionListener {
 
-    private RecyclerView recyclerScripts;
     private ScriptAdapter adapter;
     private final List<ScriptItem> scriptList = new ArrayList<>();
     private final Handler handler = new Handler(Looper.getMainLooper());
 
-    private FloatingActionButton fabAdd;
+    private ImageButton fabAdd;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        recyclerScripts = findViewById(R.id.recycler_scripts);
-        //fabAdd = findViewById(R.id.fab_add);
+        fabAdd = findViewById(R.id.fab_add);
+        RecyclerView recyclerScripts = findViewById(R.id.recycler_scripts);
 
         recyclerScripts.setLayoutManager(new LinearLayoutManager(this));
         adapter = new ScriptAdapter(this);
@@ -54,9 +59,7 @@ public class MainActivity extends AppCompatActivity
         loadTestScripts();
         updateList();
 
-//        fabAdd.setOnClickListener(v ->
-//                Toast.makeText(this, "Добавление скрипта — скоро будет!", Toast.LENGTH_SHORT).show()
-//        );
+        fabAdd.setOnClickListener(v -> showAddScriptDialog());
     }
 
     private void loadTestScripts() {
@@ -108,8 +111,8 @@ public class MainActivity extends AppCompatActivity
             try {
                 Python py = Python.getInstance();
 
-                py.getModule("sys")
-                        .get("path")
+                Objects.requireNonNull(py.getModule("sys")
+                                .get("path"))
                         .callAttr("append", getFilesDir().getAbsolutePath());
 
                 PyObject runner = py.getModule("runner");
@@ -132,7 +135,7 @@ public class MainActivity extends AppCompatActivity
                             }
                     );
 
-                    appendLog(item, "\nСкрипт завершён\n");
+                    appendLog(item, getString(R.string.script_completed));
 
                     if (!item.isLooping()) break;
 
@@ -141,7 +144,7 @@ public class MainActivity extends AppCompatActivity
                 } while (!item.isStopRequested());
 
             } catch (Exception e) {
-                appendLog(item, "\nОшибка: " + e + "\n");
+                appendLog(item, getString(R.string.error) + e + "\n");
             } finally {
                 handler.post(() -> {
                     item.setRunning(false);
@@ -162,7 +165,7 @@ public class MainActivity extends AppCompatActivity
         } catch (Exception ignored) {}
 
         item.setRunning(false);
-        item.setLogOutput(item.getLogOutput() + "\nОстановлен вручную\n");
+        item.setLogOutput(item.getLogOutput() + getString(R.string.manually_stopped));
         updateList();
     }
 
@@ -171,15 +174,15 @@ public class MainActivity extends AppCompatActivity
         item.setLooping(!item.isLooping());
 
         String status = item.isLooping()
-                ? "Loop включён"
-                : "Loop выключен";
+                ? getString(R.string.loop_on)
+                : getString(R.string.loop_off);
 
         item.setLogOutput(
                 item.getLogOutput()
                         + status
-                        + " (интервал "
+                        + getString(R.string.interval_start)
                         + item.getLoopInterval()
-                        + "с)\n"
+                        + getString(R.string.interval_end)
         );
 
         updateList();
@@ -189,18 +192,18 @@ public class MainActivity extends AppCompatActivity
     public void onLoopSettings(ScriptItem item) {
         final EditText input = new EditText(this);
         input.setInputType(InputType.TYPE_CLASS_NUMBER);
-        input.setHint("Интервал (сек)");
+        input.setHint(R.string.interval_alert);
 
         if (item.getLoopInterval() > 0) {
             input.setText(String.valueOf(item.getLoopInterval()));
         }
 
         new AlertDialog.Builder(this)
-                .setTitle("Loop настройки")
-                .setMessage("Введите интервал повтора (в секундах)")
+                .setTitle(R.string.loop_settings_alert)
+                .setMessage(R.string.enter_interval)
                 .setView(input)
 
-                .setPositiveButton("OK", (dialog, which) -> {
+                .setPositiveButton(R.string.ok, (dialog, which) -> {
                     String text = input.getText().toString().trim();
                     int interval = text.isEmpty() ? 1 : Integer.parseInt(text);
 
@@ -209,34 +212,96 @@ public class MainActivity extends AppCompatActivity
 
                     item.setLogOutput(
                             item.getLogOutput()
-                                    + "Loop включён (" + item.getLoopInterval() + "с)\n"
+                                    + getString(R.string.loop_off_alert_start) + item.getLoopInterval() + getString(R.string.loop_off_alert_end)
                     );
                     updateList();
                 })
 
-                .setNegativeButton("Выключить", (dialog, which) -> {
+                .setNegativeButton(R.string.off, (dialog, which) -> {
                     item.setLooping(false);
                     item.setLogOutput(
-                            item.getLogOutput() + "Loop выключен\n"
+                            item.getLogOutput() + getString(R.string.loop_off)
                     );
                     updateList();
                 })
 
-                .setNeutralButton("Отмена", null)
+                .setNeutralButton(R.string.cancel, null)
                 .show();
     }
 
     @Override
     public void onEdit(ScriptItem item) {
-        Toast.makeText(this, "Редактировать: " + item.getName(), Toast.LENGTH_SHORT).show();
+        Intent intent = new Intent(this, CodeEditorActivity.class);
+        intent.putExtra(CodeEditorActivity.EXTRA_PATH, item.getFilePath());
+        startActivity(intent);
     }
 
     @Override
     public void onDelete(ScriptItem item) {
         scriptList.remove(item);
         updateList();
-        Toast.makeText(this, "Удалён: " + item.getName(), Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, getString(R.string.removed) + item.getName(), Toast.LENGTH_SHORT).show();
     }
+
+    private void showAddScriptDialog() {
+        String[] options = {
+                getString(R.string.create_new),
+                getString(R.string.load_existing)
+        };
+
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.add_script)
+                .setItems(options, (dialog, which) -> {
+                    if (which == 0) {
+                        openNewEditor();
+                    } else {
+                        pickFile();
+                    }
+                })
+                .show();
+    }
+
+    private void openNewEditor() {
+        Intent intent = new Intent(this, CodeEditorActivity.class);
+        intent.putExtra(CodeEditorActivity.EXTRA_NEW, true);
+        startActivityForResult(intent, 1);
+    }
+
+    private void pickFile() {
+        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+        intent.setType("*/*");
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
+        startActivityForResult(intent, 2);
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        if (resultCode != RESULT_OK || data == null) return;
+
+        if (requestCode == 2) {
+            Uri uri = data.getData();
+            String name = "Imported script";
+
+            File file = new File(getFilesDir(), "imported_" + System.currentTimeMillis() + ".py");
+
+            try (InputStream in = getContentResolver().openInputStream(uri);
+                 FileOutputStream out = new FileOutputStream(file)) {
+
+                byte[] buf = new byte[4096];
+                int len;
+                while ((len = in.read(buf)) > 0) out.write(buf, 0, len);
+
+                scriptList.add(new ScriptItem(name, file.getAbsolutePath()));
+                updateList();
+
+            } catch (Exception e) {
+                Toast.makeText(this, R.string.import_error, Toast.LENGTH_SHORT).show();
+            }
+        }
+    }
+
 
     // ================= LOG =================
 

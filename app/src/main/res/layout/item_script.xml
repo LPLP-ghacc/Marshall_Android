@@ -12,66 +12,70 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:padding="16dp">
+        android:padding="16dp"
+        android:textAlignment="viewStart">
 
         <TextView
             android:id="@+id/tv_name"
             android:layout_width="0dp"
-            android:layout_height="35dp"
-            android:layout_weight="1"
-            android:textSize="18sp"
-            android:textColor="@color/textLog"
-            android:fontFamily="monospace"
+            android:layout_height="48dp"
             android:layout_margin="4dp"
+            android:layout_weight="1"
+            android:fontFamily="monospace"
             android:text="@string/sample"
-            android:textStyle="bold" />
+            android:textAlignment="textStart"
+            android:textColor="@color/textLog"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:gravity="center_vertical" />
 
-        <ImageView
+        <ImageButton
             android:id="@+id/img_arrow"
-            android:layout_width="35dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:layout_margin="1dp"
-            android:layout_height="35dp"
-            android:contentDescription="Open logs"
+            android:background="@drawable/button_background"
+            android:contentDescription="@string/open_logs"
             android:src="@drawable/list" />
 
         <ImageButton
             android:id="@+id/copy"
             style="@android:style/Widget.Holo.ImageButton"
-            android:layout_width="35dp"
-            android:layout_height="35dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:layout_margin="1dp"
-            android:contentDescription="Copy"
             android:background="@drawable/button_background"
-            android:src="@drawable/copy"/>
+            android:contentDescription="@string/copy"
+            android:src="@drawable/copy" />
 
         <ImageButton
             android:id="@+id/btn_loop"
             style="@android:style/Widget.Holo.ImageButton"
-            android:layout_width="35dp"
-            android:layout_height="35dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:layout_margin="1dp"
-            android:contentDescription="Loop start"
             android:background="@drawable/button_background"
-            android:src="@drawable/repeat"/>
+            android:contentDescription="@string/loop_settings"
+            android:src="@drawable/repeat" />
 
         <ImageButton
             android:id="@+id/btn_edit"
             style="@android:style/Widget.Holo.ImageButton"
-            android:layout_width="35dp"
-            android:layout_height="35dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:layout_margin="1dp"
-            android:contentDescription="Edit script"
             android:background="@drawable/button_background"
-            android:src="@drawable/edit"/>
+            android:contentDescription="@string/edit_script"
+            android:src="@drawable/edit" />
 
         <ImageButton
             android:id="@+id/btn_run_stop"
             style="@android:style/Widget.Holo.ImageButton"
-            android:layout_width="35dp"
-            android:layout_height="35dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:layout_margin="1dp"
-            android:contentDescription="RERUN"
             android:background="@drawable/button_background"
+            android:contentDescription="@string/rerun"
             android:src="@drawable/player_play" />
     </LinearLayout>
 

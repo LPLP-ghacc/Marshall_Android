@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg2">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="50dp"
+        android:padding="8dp">
+
+        <ImageButton
+            android:id="@+id/btn_open"
+            style="@android:style/Widget.Holo.ImageButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_margin="1dp"
+            android:contentDescription="Open existing"
+            android:background="@drawable/button_background"
+            android:src="@drawable/open"/>
+
+        <ImageButton
+            android:id="@+id/btn_save_as"
+            style="@android:style/Widget.Holo.ImageButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_margin="1dp"
+            android:contentDescription="Save as..."
+            android:background="@drawable/button_background"
+            android:src="@drawable/save"/>
+    </LinearLayout>
+
+    <!-- Code editor -->
+    <io.github.rosemoe.sora.widget.CodeEditor
+        android:id="@+id/codeEditor"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@color/bg2"/>
+</LinearLayout>
+

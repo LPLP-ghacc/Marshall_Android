@@ -46,7 +46,9 @@ android {
 }
 
 dependencies {
-    implementation("androidx.recyclerview:recyclerview:1.3.2")
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.0.4")
+    implementation(platform("io.github.rosemoe:editor-bom:0.24.1"))
+    implementation("io.github.rosemoe:editor")
     implementation(libs.appcompat)
     implementation(libs.material)
     implementation(libs.activity)

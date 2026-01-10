@@ -1,11 +1,10 @@
 package com.marshall_app.marshall;
 
+import android.annotation.SuppressLint;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
 import android.widget.ImageButton;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -34,6 +33,7 @@ public class ScriptAdapter extends RecyclerView.Adapter<ScriptAdapter.ViewHolder
         this.listener = listener;
     }
 
+    @SuppressLint("NotifyDataSetChanged")
     public void updateList(List<ScriptItem> newList) {
         scripts.clear();
         scripts.addAll(newList);
@@ -75,6 +75,7 @@ public class ScriptAdapter extends RecyclerView.Adapter<ScriptAdapter.ViewHolder
         });
 
         holder.btnEdit.setOnClickListener(v -> listener.onEdit(item));
+
         //holder.btnDelete.setOnClickListener(v -> listener.onDelete(item));
     }
 
@@ -95,8 +96,7 @@ public class ScriptAdapter extends RecyclerView.Adapter<ScriptAdapter.ViewHolder
     static class ViewHolder extends RecyclerView.ViewHolder {
         TextView tvName, tvLog;
         LinearLayout header, expandedContent;
-        ImageView arrow;
-        ImageButton btnRunStop, btnLoop, btnEdit;
+        ImageButton btnRunStop, btnLoop, btnEdit, arrow;
 
         ViewHolder(View itemView) {
             super(itemView);
